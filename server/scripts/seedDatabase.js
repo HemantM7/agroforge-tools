@@ -68,24 +68,30 @@ const seedData = async () => {
     const stories = [
       {
         title: 'The Beginning: A Blacksmith\'s Dream',
-        content: 'In 1952, our founder John Miller started with a simple dream: to create tools that would last generations. Working from a small forge in rural Iowa, he began crafting hand tools for local farmers...',
-        chapter: 1,
-        isPublished: true,
-        imageUrl: '/images/story-chapter-1.jpg'
+        year: '1949',
+        content: 'In 1949, our founder started with a simple dream: to forge tools that would last generations. Working from a small workshop, he began crafting hand tools for local farmers.',
+        chapterOrder: 1,
+        published: true,
+        image: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+        details: ['Started with hammer and anvil', 'Hand-forged every blade']
       },
       {
         title: 'Innovation Meets Tradition',
-        content: 'By the 1980s, we had grown from a one-man operation to a family business. John\'s son, Michael, brought new ideas about ergonomics and efficiency while maintaining the quality craftsmanship...',
-        chapter: 2,
-        isPublished: true,
-        imageUrl: '/images/story-chapter-2.jpg'
+        year: '1980s',
+        content: 'By the 1980s, we had grown into a trusted regional manufacturer, bringing ergonomic engineering and precision tempering to our classic designs.',
+        chapterOrder: 2,
+        published: true,
+        image: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+        details: ['Precision CAD engineering', 'Lightweight alloy compositions']
       },
       {
         title: 'The Digital Age of Farming',
-        content: 'Today, we combine traditional craftsmanship with cutting-edge technology. Our smart tools help farmers optimize their work while maintaining the durability and reliability our brand is known for...',
-        chapter: 3,
-        isPublished: true,
-        imageUrl: '/images/story-chapter-3.jpg'
+        year: '2020s',
+        content: 'Today, AgroForge Tools combines traditional craftsmanship with smart IoT sensors and sustainable manufacturing to empower modern farmers worldwide.',
+        chapterOrder: 3,
+        published: true,
+        image: 'https://images.unsplash.com/photo-1586771107445-d3ca888129ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+        details: ['Smart IoT irrigation', 'Sustainable manufacturing']
       }
     ]
 
@@ -124,7 +130,7 @@ const seedData = async () => {
     const hashedPassword = await hashPassword('admin123')
     const admin = new Admin({
       username: 'admin',
-      email: 'admin@farmertools.com',
+      email: 'admin@agroforgetools.com',
       password: hashedPassword,
       role: 'admin'
     })
