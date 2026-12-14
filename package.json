@@ -1,0 +1,32 @@
+{
+  "name": "agroforge-tools",
+  "version": "1.0.0",
+  "description": "AgroForge Tools - Full-stack agricultural tools showcase and storytelling platform",
+  "main": "server/index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "client": "cd client && npm run dev",
+    "server": "cd server && npm run dev",
+    "build": "cd client && npm run build",
+    "install-all": "npm install && cd client && npm install && cd ../server && npm install",
+    "setup": "npm run install-all && npm run seed",
+    "seed": "cd server && npm run seed",
+    "lint": "cd client && npm run lint",
+    "lint:fix": "cd client && npm run lint -- --fix",
+    "start": "cd server && npm run start:direct",
+    "health": "powershell -Command \"try { Invoke-WebRequest -Uri http://localhost:5001/api/health -UseBasicParsing } catch { Write-Host 'Server not responding' }\""
+  },
+  "keywords": [
+    "agroforge",
+    "farming",
+    "tools",
+    "agriculture",
+    "react",
+    "nodejs"
+  ],
+  "author": "AgroForge Tools",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
