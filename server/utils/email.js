@@ -10,6 +10,9 @@ const createTransporter = () => {
     console.log('📧 Using Gmail transporter with user:', process.env.EMAIL_USER)
     return nodemailer.createTransport({
       service: 'gmail',
+      connectionTimeout: 5000,
+      greetingTimeout: 5000,
+      socketTimeout: 8000,
       auth: {
         user: process.env.EMAIL_USER,
         pass: process.env.EMAIL_PASS
@@ -54,7 +57,7 @@ export const sendEmail = async ({ to, subject, html, text }) => {
     const transporter = createTransporter()
 
     const mailOptions = {
-      from: process.env.EMAIL_FROM || 'noreply@farmertools.com',
+      from: process.env.EMAIL_FROM || 'noreply@agroforgetools.com',
       to,
       subject,
       html,
@@ -72,23 +75,14 @@ export const sendEmail = async ({ to, subject, html, text }) => {
     return info
   } catch (error) {
     console.error('❌ Email sending failed:', error.message)
-    console.error('❌ Error code:', error.code)
-    console.error('❌ Error response:', error.response)
-
-    // In development, don't crash the app
-    if (process.env.NODE_ENV === 'development') {
-      console.log('📧 Continuing despite email failure in development mode')
-      return {
-        messageId: 'dev-error-' + Date.now(),
-        accepted: [],
-        rejected: [to],
-        pending: [],
-        response: 'Development mode - email failed but continuing',
-        error: error.message
-      }
+    return {
+      messageId: 'email-error-' + Date.now(),
+      accepted: [],
+      rejected: [to],
+      pending: [],
+      response: 'Email delivery failed but request continued',
+      error: error.message
     }
-
-    throw error
   }
 }
 

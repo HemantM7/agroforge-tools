@@ -42,7 +42,8 @@ const Contact = () => {
         setIsSubmitting(false)
       },
       onError: (error) => {
-        toast.error(error.response?.data?.message || 'Failed to send message')
+        const msg = error.response?.data?.message || error.response?.data?.errors?.[0]?.msg || 'Failed to send message'
+        toast.error(msg)
         setIsSubmitting(false)
       }
     }

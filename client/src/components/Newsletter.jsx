@@ -19,7 +19,7 @@ const Newsletter = () => {
       // Reset success state after 3 seconds
       setTimeout(() => setIsSubmitted(false), 3000)
     } catch (error) {
-      toast.error('Failed to subscribe. Please try again.')
+      toast.error(error.response?.data?.message || 'Failed to subscribe. Please try again.')
     }
   }
 

@@ -24,9 +24,10 @@ export const validateContact = [
     .isLength({ max: 20 })
     .withMessage('Phone number must be less than 20 characters'),
   body('subject')
+    .optional({ values: 'falsy' })
     .trim()
-    .isLength({ min: 1, max: 200 })
-    .withMessage('Subject is required and must be less than 200 characters'),
+    .isLength({ max: 200 })
+    .withMessage('Subject must be less than 200 characters'),
   body('message')
     .trim()
     .isLength({ min: 10, max: 2000 })

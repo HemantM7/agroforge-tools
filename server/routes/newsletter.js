@@ -37,11 +37,12 @@ router.post('/subscribe',
       // Add to subscribers
       subscribers.add(email)
 
-      // Send welcome email
+      // Send welcome & admin emails in background (non-blocking)
+      const clientUrl = process.env.CLIENT_URL || 'https://agroforge-tools.vercel.app'
       const welcomeEmailContent = `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
           <div style="background: linear-gradient(135deg, #2E7D32, #4CAF50); padding: 30px; text-align: center;">
-            <h1 style="color: white; margin: 0;">Welcome to Farmer Tools Co.!</h1>
+            <h1 style="color: white; margin: 0;">Welcome to AgroForge Tools!</h1>
           </div>
           
           <div style="padding: 30px; background: #f9f9f9;">
@@ -64,7 +65,7 @@ router.post('/subscribe',
             </p>
             
             <div style="text-align: center; margin: 30px 0;">
-              <a href="${process.env.CLIENT_URL}/products" 
+              <a href="${clientUrl}/products" 
                  style="background: #2E7D32; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; display: inline-block;">
                 Explore Our Products
               </a>
@@ -73,7 +74,7 @@ router.post('/subscribe',
           
           <div style="background: #2E7D32; padding: 20px; text-align: center;">
             <p style="color: white; margin: 0; font-size: 14px;">
-              📧 info@farmertools.com | 📞 +1 (555) 123-4567 | 🌐 www.farmertools.com
+              📧 info@agroforgetools.com | 📞 +1 (555) 123-4567
             </p>
             <p style="color: #ccc; margin: 10px 0 0 0; font-size: 12px;">
               You can unsubscribe at any time by replying to any of our emails.
@@ -82,13 +83,6 @@ router.post('/subscribe',
         </div>
       `
 
-      await sendEmail({
-        to: email,
-        subject: 'Welcome to Farmer Tools Co. Newsletter!',
-        html: welcomeEmailContent
-      })
-
-      // Notify admin
       const adminNotificationContent = `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
           <div style="background: #F9A825; padding: 20px; text-align: center;">
@@ -104,14 +98,21 @@ router.post('/subscribe',
         </div>
       `
 
-      await sendEmail({
-        to: process.env.ADMIN_EMAIL || 'admin@farmertools.com',
-        subject: 'New Newsletter Subscription',
-        html: adminNotificationContent
-      })
+      Promise.allSettled([
+        sendEmail({
+          to: email,
+          subject: 'Welcome to AgroForge Tools Newsletter!',
+          html: welcomeEmailContent
+        }),
+        sendEmail({
+          to: process.env.ADMIN_EMAIL || 'admin@agroforgetools.com',
+          subject: 'New Newsletter Subscription',
+          html: adminNotificationContent
+        })
+      ]).catch((err) => console.error('Background newsletter email error:', err))
 
       res.status(201).json({ 
-        message: 'Successfully subscribed to newsletter! Check your email for confirmation.',
+        message: 'Successfully subscribed to newsletter!',
         subscriberCount: subscribers.size
       })
 
